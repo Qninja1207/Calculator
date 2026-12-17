@@ -81,16 +81,16 @@ get_number "Enter second number: "
 second_number="$REPLY"
 
 if [ "$choice" -eq 1 ]; then
-    addition "first_number" "second_number"
+    addition "$first_number" "$second_number"
 
 elif [ "$choice" -eq 2 ]; then
-    subtraction "first_number" "second_number"
+    subtraction "$first_number" "$second_number"
 
 elif [ "$choice" -eq 3 ]; then
-    multiplication "first_number" "second_number"
+    multiplication "$first_number" "$second_number"
 
 elif [ "$choice" -eq 4 ]; then
-    division "first_number" "second_number"
+    division "$first_number" "$second_number"
 
 else
     echo "Invalid choice"
