@@ -36,26 +36,26 @@ show_menu() {
 
 #Addition
 addition() {
-    result=$(echo "$first_number + $second_number" | bc)
+    result=$(awk -v a="$1" -v b="$2" 'BEGIN { printf "%.15g", a + b }')
     echo "Answer: $result"
 }
 #Subtraction
 subtraction() {
-    result=$(echo "$first_number - $second_number" | bc)
+    result=$(awk -v a="$1" -v b="$2" 'BEGIN { printf "%.15g", a - b }')
     echo "Answer: $result"
 }
 #Multiplication
 multiplication() {
-    result=$(echo "$first_number * $second_number" | bc)
+    result=$(awk -v a="$1" -v b="$2" 'BEGIN { printf "%.15g", a * b }')
     echo "Answer: $result"
 }
 #Division
 division() {
-    if [ "$2" -eq 0 ] || [ "$2" = "0.0" ]; then
+    if awk -v b="$2" 'BEGIN { exit (b == 0 ? 0 : 1) }'; then
         echo "Error cannot divide by zero"
     else
-        result=$(echo "scale=2; $first_number / $second_number" | bc)
-    echo "Answer: $result"
+        result=$(awk -v a="$1" -v b="$2" 'BEGIN { printf "%.2f", a / b }')
+        echo "Answer: $result"
     fi
 }
 
