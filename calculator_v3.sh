@@ -63,7 +63,7 @@ while true
 do
     show_menu
 
-    read -p "Choose an operation:" choice
+    read -p "Choose an operation: " choice
     if ! [[ "$choice" =~ ^[1-5]$ ]];
     then
         echo "Invalid choice, choose 1,2,3,4, or 5."
